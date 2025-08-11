@@ -10,11 +10,9 @@ const nextConfig = {
       'uploadthing.com',
       'vercel.app',
       'github.com',
-      'avatars.githubusercontent.com'
+      'avatars.githubusercontent.com',
+      'lh3.googleusercontent.com'
     ],
-  },
-  env: {
-    AI_GATEWAY_API_KEY: process.env.AI_GATEWAY_API_KEY,
   },
   webpack: (config) => {
     config.externals.push({

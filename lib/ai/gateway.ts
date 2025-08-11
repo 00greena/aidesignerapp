@@ -1,15 +1,14 @@
-// lib/ai/gateway.ts - AI Gateway Configuration
+import { openai } from '@ai-sdk/openai';
+import { anthropic } from '@ai-sdk/anthropic';
+import { google } from '@ai-sdk/google';
 import { z } from 'zod';
-
-// AI Gateway configuration - using built-in gateway provider
-export const AI_GATEWAY_API_KEY = process.env.AI_GATEWAY_API_KEY || 'NijT7JY6K1r7WNmr9XAV5o7K';
 
 // Model configurations with fallbacks
 export const modelConfigs = {
-  creative: 'anthropic/claude-4-sonnet',  // For creative design tasks
-  analytical: 'openai/gpt-4o',            // For analysis and structured data
-  conversational: 'xai/grok-3',           // For general conversation
-  fallback: 'openai/gpt-4o-mini'          // Cost-effective fallback
+  creative: anthropic('claude-3-5-sonnet-20241022'),  // For creative design tasks
+  analytical: openai('gpt-4o'),                       // For analysis and structured data
+  conversational: openai('gpt-4o-mini'),              // For general conversation
+  fallback: openai('gpt-3.5-turbo')                   // Cost-effective fallback
 };
 
 // Design-specific tools for AI
