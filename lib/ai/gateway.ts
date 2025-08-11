@@ -1,11 +1,8 @@
-import { createGateway } from '@ai-sdk/gateway';
+// lib/ai/gateway.ts - AI Gateway Configuration
 import { z } from 'zod';
 
-// Initialize AI Gateway with your API key
-export const gateway = createGateway({
-  apiKey: process.env.AI_GATEWAY_API_KEY || 'NijT7JY6K1r7WNmr9XAV5o7K',
-  baseURL: 'https://ai-gateway.vercel.sh/v1/ai',
-});
+// AI Gateway configuration - using built-in gateway provider
+export const AI_GATEWAY_API_KEY = process.env.AI_GATEWAY_API_KEY || 'NijT7JY6K1r7WNmr9XAV5o7K';
 
 // Model configurations with fallbacks
 export const modelConfigs = {

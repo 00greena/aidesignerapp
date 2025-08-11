@@ -1,25 +1,34 @@
-import { auth } from '@/lib/auth';
+import { withAuth } from 'next-auth/middleware';
 import { NextResponse } from 'next/server';
 
-export default auth((req) => {
-  const { pathname } = req.nextUrl;
-  
-  // Protect dashboard routes
-  if (pathname.startsWith('/design') || pathname.startsWith('/projects')) {
-    if (!req.auth) {
-      return NextResponse.redirect(new URL('/auth/signin', req.url));
+export default withAuth(
+  function middleware(req) {
+    const { pathname } = req.nextUrl;
+    
+    // Protect dashboard routes
+    if (pathname.startsWith('/design') || pathname.startsWith('/projects')) {
+      if (!req.nextauth.token) {
+        return NextResponse.redirect(new URL('/auth/signin', req.url));
+      }
     }
+    
+    return NextResponse.next();
+  },
+  {
+    callbacks: {
+      authorized: ({ token, req }) => {
+        const { pathname } = req.nextUrl;
+        
+        // Protect API routes
+        if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
+          return !!token;
+        }
+        
+        return true;
+      },
+    },
   }
-  
-  // Protect API routes
-  if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
-    if (!req.auth) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-  }
-  
-  return NextResponse.next();
-});
+);
 
 export const config = {
   matcher: [
